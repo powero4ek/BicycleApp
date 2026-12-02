@@ -1,0 +1,88 @@
+<Window x:Class="VeloDrive.Views.OrdersWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ВелосипедДрайв — Заказы"
+        Width="1050" Height="720" MinWidth="820" MinHeight="480"
+        WindowStartupLocation="CenterOwner"
+        Icon="/Resources/AppIcon.ico"
+        FontFamily="{StaticResource AppFontFamily}"
+        Background="{StaticResource MainBackgroundBrush}"
+        Loaded="Window_Loaded">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource MainBackgroundBrush}"
+                BorderBrush="{StaticResource AdditionalBackgroundBrush}" BorderThickness="0,0,0,4" Padding="20,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Image Grid.Column="0" Source="/Resources/Logo.png" Height="56" Stretch="Uniform"/>
+
+                <StackPanel Grid.Column="1" Margin="16,0" VerticalAlignment="Center">
+                    <TextBlock Text="Заказы" FontSize="24" FontWeight="Bold" Foreground="{StaticResource AccentBrush}"/>
+                    <TextBlock x:Name="HintTextBlock" FontSize="12" Foreground="{StaticResource HintBrush}"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="AddButton" Content="Добавить заказ" Style="{StaticResource AccentButtonStyle}"
+                            Margin="0,0,8,0" Visibility="Collapsed" Click="AddButton_Click"/>
+                    <Button Content="Назад" Style="{StaticResource SecondaryButtonStyle}" MinWidth="110" Click="BackButton_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ItemsControl x:Name="OrdersItemsControl" Margin="20,16">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Margin="0,0,0,12" Padding="14,10"
+                                    Background="{StaticResource MainBackgroundBrush}"
+                                    BorderBrush="{StaticResource AdditionalBackgroundBrush}" BorderThickness="2"
+                                    CornerRadius="4"
+                                    MouseLeftButtonUp="OrderCard_MouseLeftButtonUp">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="{Binding TitleText}" FontSize="18" FontWeight="Bold"
+                                                   Foreground="{StaticResource AccentBrush}" Margin="0,0,0,4"/>
+                                        <TextBlock Text="{Binding ItemsText}" FontSize="13" TextWrapping="Wrap"/>
+                                        <TextBlock Text="{Binding StatusText}" FontSize="13"/>
+                                        <TextBlock Text="{Binding ClientText}" FontSize="13"/>
+                                        <TextBlock Text="{Binding PickupText}" FontSize="13" TextWrapping="Wrap"/>
+                                        <TextBlock Text="{Binding CodeText}" FontSize="13"/>
+                                        <TextBlock Text="{Binding OrderDateText}" FontSize="13"/>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="1" Margin="16,0,0,0" HorizontalAlignment="Right">
+                                        <TextBlock Text="{Binding DeliveryDateText}" FontSize="15" FontWeight="SemiBold"
+                                                   Foreground="{StaticResource AccentBrush}" Margin="0,0,0,10"/>
+                                        <Button Content="Удалить" Style="{StaticResource AccentButtonStyle}" FontSize="12"
+                                                Padding="10,4" HorizontalAlignment="Right"
+                                                Visibility="{Binding AdminActionsVisibility}"
+                                                Click="DeleteButton_Click"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <TextBlock x:Name="EmptyTextBlock" Visibility="Collapsed" HorizontalAlignment="Center"
+                       VerticalAlignment="Center" FontSize="18" Foreground="{StaticResource HintBrush}"
+                       Text="Заказов пока нет."/>
+        </Grid>
+    </Grid>
+</Window>
